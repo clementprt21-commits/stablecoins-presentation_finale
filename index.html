@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Les Stablecoins — Présentation Académique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#080E1F;color:#E2E8F6;min-height:100vh;overflow-x:hidden}
+:root{
+  --navy:#080E1F;--navy2:#0F1A35;--navy3:#162040;
+  --blue:#2D6EFD;--blue-light:#4F8EFF;
+  --teal:#00D4A4;--teal-dim:#00A882;
+  --gold:#F5C842;--red:#FF5252;--orange:#FF8C42;--purple:#A78BFA;
+  --text:#E2E8F6;--text-muted:#8899BB;--text-dim:#4A5878;
+  --border:#1E2D50;--border-light:#263655;
+  --card:#0F1A35;--card2:#131F3A;
+  --radius:12px;--radius-lg:18px;
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#0F1A35}
+::-webkit-scrollbar-thumb{background:#263655;border-radius:3px}
+
+/* TOPBAR */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(8,14,31,.93);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 24px;height:56px;gap:0;
+}
+.logo{
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:800;
+  color:#fff;margin-right:28px;white-space:nowrap;
+  display:flex;align-items:center;gap:8px;flex-shrink:0;
+}
+.logo-dot{width:8px;height:8px;background:var(--teal);border-radius:50%;box-shadow:0 0 7px var(--teal)}
+.nav-tabs{display:flex;align-items:center;gap:1px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{
+  display:flex;align-items:center;gap:5px;padding:5px 12px;
+  border-radius:7px;font-size:12px;font-weight:500;color:var(--text-muted);
+  cursor:pointer;transition:all .18s;white-space:nowrap;
+  border:none;background:none;font-family:'Inter',sans-serif;
+}
+.nav-tab:hover{background:var(--navy3);color:var(--text)}
+.nav-tab.active{background:rgba(45,110,253,.14);color:var(--blue-light)}
+.tab-num{
+  font-size:10px;font-weight:600;background:var(--navy3);color:var(--text-dim);
+  padding:1px 5px;border-radius:3px;font-family:'JetBrains Mono',monospace;
+}
+.nav-tab.active .tab-num{background:rgba(45,110,253,.22);color:var(--blue-light)}
+.badge-uni{margin-left:auto;font-size:11px;font-weight:500;color:var(--text-dim);padding:3px 9px;border:1px solid var(--border);border-radius:5px;white-space:nowrap;flex-shrink:0}
+
+/* MAIN & SECTIONS */
+main{padding-top:56px}
+.section{display:block;min-height:calc(100vh - 56px);animation:fi .25s ease}
+.section.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* HERO */
+.hero{
+  min-height:calc(100vh - 56px);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:60px 24px;position:relative;overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(45,110,253,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(45,110,253,.05) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 45%,black,transparent);
+}
+.hero-glow{position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(45,110,253,.1) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-58%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:860px}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--teal);
+  background:rgba(0,212,164,.07);border:1px solid rgba(0,212,164,.2);
+  border-radius:20px;padding:5px 15px;margin-bottom:26px;
+}
+.hero-eyebrow::before{content:'';width:5px;height:5px;background:var(--teal);border-radius:50%;box-shadow:0 0 5px var(--teal)}
+.hero-title{
+  font-family:'Syne',sans-serif;font-size:clamp(36px,6.5vw,70px);font-weight:800;
+  line-height:1.06;color:#fff;margin-bottom:22px;
+}
+.hero-title .accent{background:linear-gradient(135deg,var(--blue-light),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-desc{font-size:16px;color:var(--text-muted);line-height:1.75;max-width:580px;margin:0 auto 38px;font-weight:300}
+.hero-cta{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-bottom:52px}
+.btn-primary{
+  padding:12px 26px;background:var(--blue);color:#fff;font-size:13.5px;font-weight:600;
+  border-radius:9px;border:none;cursor:pointer;font-family:'Inter',sans-serif;
+  transition:all .2s;box-shadow:0 4px 18px rgba(45,110,253,.32);
+}
+.btn-primary:hover{background:var(--blue-light);transform:translateY(-1px);box-shadow:0 6px 22px rgba(45,110,253,.42)}
+.btn-outline{
+  padding:12px 26px;background:transparent;color:var(--text);font-size:13.5px;font-weight:500;
+  border-radius:9px;border:1px solid var(--border-light);cursor:pointer;
+  font-family:'Inter',sans-serif;transition:all .2s;
+}
+.btn-outline:hover{background:var(--navy3);border-color:var(--blue)}
+.hero-stats{
+  display:flex;gap:0;border:1px solid var(--border);border-radius:var(--radius-lg);
+  overflow:hidden;background:var(--card);max-width:560px;margin:0 auto;
+}
+.hero-stat{flex:1;padding:18px;text-align:center;border-right:1px solid var(--border)}
+.hero-stat:last-child{border-right:none}
+.hs-num{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:#fff;margin-bottom:3px}
+.hs-lbl{font-size:11px;color:var(--text-muted)}
+
+/* CONTENT */
+.content{max-width:1080px;margin:0 auto;padding:52px 28px}
+.content-sm{max-width:840px;margin:0 auto;padding:52px 28px}
+
+/* SECTION HEADERS */
+.sec-label{font-size:11px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--blue-light);margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.sec-label::before{content:'';width:18px;height:1.5px;background:var(--blue-light)}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(24px,3.5vw,36px);font-weight:800;color:#fff;line-height:1.15;margin-bottom:12px}
+.sec-desc{font-size:14.5px;color:var(--text-muted);line-height:1.72;max-width:600px;margin-bottom:44px;font-weight:300}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;transition:border-color .2s}
+.card:hover{border-color:var(--border-light)}
+.card-title{font-size:14px;font-weight:600;color:#fff;margin-bottom:7px}
+.card-text{font-size:13px;color:var(--text-muted);line-height:1.65}
+
+/* GRIDS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+
+/* TAGS */
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px}
+.tag-blue{background:rgba(45,110,253,.14);color:var(--blue-light)}
+.tag-teal{background:rgba(0,212,164,.11);color:var(--teal)}
+.tag-orange{background:rgba(255,140,66,.11);color:var(--orange)}
+.tag-red{background:rgba(255,82,82,.11);color:var(--red)}
+.tag-gold{background:rgba(245,200,66,.11);color:var(--gold)}
+.tag-purple{background:rgba(167,139,250,.11);color:var(--purple)}
+
+.divider{height:1px;background:var(--border);margin:32px 0}
+
+/* ── DEFINITION ── */
+.def-hero{
+  background:linear-gradient(135deg,rgba(45,110,253,.07),rgba(0,212,164,.04));
+  border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:32px;margin-bottom:30px;position:relative;overflow:hidden;
+}
+.def-hero::before{content:'"';position:absolute;right:20px;top:-8px;font-size:130px;font-family:'Syne',sans-serif;font-weight:800;color:rgba(45,110,253,.07);line-height:1;pointer-events:none}
+.def-text{font-size:18px;font-weight:300;color:var(--text);line-height:1.78;max-width:760px}
+.def-text strong{color:#fff;font-weight:600}
+
+.analogy-box{background:rgba(0,212,164,.05);border:1px solid rgba(0,212,164,.18);border-radius:var(--radius);padding:20px 22px;display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.analogy-icon{font-size:26px;flex-shrink:0;margin-top:1px}
+.analogy-title{font-size:12.5px;font-weight:600;color:var(--teal);margin-bottom:4px}
+.analogy-body{font-size:13px;color:var(--text-muted);line-height:1.62}
+
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:'';position:absolute;left:4px;top:5px;bottom:5px;width:2px;background:linear-gradient(180deg,var(--blue),var(--teal))}
+.tl-item{position:relative;margin-bottom:22px}
+.tl-dot{position:absolute;left:-26px;top:3px;width:11px;height:11px;border-radius:50%;background:var(--navy);border:2px solid var(--blue)}
+.tl-dot.teal{border-color:var(--teal)}
+.tl-year{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500;color:var(--blue-light);margin-bottom:2px}
+.tl-title{font-size:13.5px;font-weight:600;color:#fff;margin-bottom:3px}
+.tl-body{font-size:12.5px;color:var(--text-muted);line-height:1.58}
+
+/* ── MECANISMES ── */
+.mflow{
+  display:flex;align-items:center;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:22px;margin-bottom:32px;overflow-x:auto;gap:0;
+}
+.fstep{flex:1;min-width:100px;text-align:center;padding:0 6px}
+.ficon{font-size:28px;margin-bottom:7px}
+.flabel{font-size:12.5px;font-weight:600;color:#fff;margin-bottom:2px}
+.fsub{font-size:11px;color:var(--text-muted)}
+.farr{font-size:20px;color:var(--blue);flex-shrink:0;padding:0 3px}
+.fstep.hl .ficon-w{background:rgba(45,110,253,.11);border:1px solid rgba(45,110,253,.22);border-radius:10px;padding:10px;display:inline-block;margin-bottom:7px}
+
+.type-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+.type-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:22px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s;
+}
+.type-card:hover{transform:translateY(-2px);border-color:var(--border-light)}
+.type-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.type-card.fiat::before{background:linear-gradient(90deg,var(--blue),var(--blue-light))}
+.type-card.crypto::before{background:linear-gradient(90deg,var(--teal),var(--teal-dim))}
+.type-card.algo::before{background:linear-gradient(90deg,var(--orange),var(--red))}
+.type-icon{font-size:32px;margin-bottom:12px}
+.type-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:6px}
+.type-desc{font-size:12.5px;color:var(--text-muted);line-height:1.62;margin-bottom:12px}
+.type-examples{display:flex;gap:5px;flex-wrap:wrap}
+
+.collat-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px}
+.collat-title{font-size:13.5px;font-weight:600;color:#fff;margin-bottom:14px}
+.ce-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.ce-row:last-child{border:none}
+.ce-label{color:var(--text-muted);min-width:160px;flex-shrink:0}
+.ce-bar{flex:1;height:8px;background:var(--navy3);border-radius:4px;overflow:hidden}
+.ce-fill{height:100%;border-radius:4px}
+.ce-val{font-weight:600;color:#fff;min-width:44px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:11.5px}
+
+/* ── MARCHÉ ── */
+.mstats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:32px}
+.mstat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;text-align:center}
+.mstat-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:#fff;line-height:1;margin-bottom:5px}
+.mstat-lbl{font-size:11.5px;color:var(--text-muted)}
+
+.mshare{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;margin-bottom:26px}
+.mshare-title{font-size:13.5px;font-weight:600;color:#fff;margin-bottom:18px}
+.bar-item{margin-bottom:13px}
+.bar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.bar-name{font-size:12.5px;font-weight:500;color:#fff}
+.bar-info{display:flex;align-items:center;gap:9px}
+.bar-pct{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--text-muted)}
+.bar-track{height:9px;background:var(--navy3);border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;border-radius:5px}
+
+.actors-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.actor-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;display:flex;gap:14px;align-items:flex-start}
+.actor-logo{width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:15px;flex-shrink:0}
+.actor-name{font-size:14px;font-weight:600;color:#fff;margin-bottom:3px}
+.actor-sub{font-size:12px;color:var(--text-muted);margin-bottom:7px;line-height:1.52}
+.actor-tags{display:flex;gap:5px;flex-wrap:wrap}
+
+/* ── USAGES ── */
+.use-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+.use-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;transition:all .22s}
+.use-card:hover{border-color:var(--border-light);background:var(--card2)}
+.use-icon{font-size:28px;margin-bottom:12px}
+.use-title{font-size:13.5px;font-weight:600;color:#fff;margin-bottom:7px}
+.use-desc{font-size:12.5px;color:var(--text-muted);line-height:1.62;margin-bottom:11px}
+.use-example{background:rgba(45,110,253,.07);border:1px solid rgba(45,110,253,.14);border-radius:7px;padding:9px 11px;font-size:11.5px;color:var(--blue-light);line-height:1.52}
+
+.ctable{width:100%;border-collapse:collapse;font-size:12.5px}
+.ctable th{background:var(--navy3);color:var(--text-muted);padding:10px 13px;text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--border)}
+.ctable th:first-child{border-radius:9px 0 0 0}
+.ctable th:last-child{border-radius:0 9px 0 0}
+.ctable td{padding:12px 13px;border-bottom:1px solid rgba(30,45,80,.55);color:var(--text);vertical-align:middle}
+.ctable tr:last-child td{border:none}
+.ctable tr:hover td{background:rgba(45,110,253,.03)}
+.ctable .name{font-weight:600;color:#fff}
+.ok{color:var(--teal);font-weight:600}
+.ko{color:var(--red);font-weight:600}
+.mid{color:var(--gold);font-weight:600}
+
+/* ── RISQUES ── */
+.risk-matrix{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px}
+.risk-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;position:relative;overflow:hidden}
+.risk-level{position:absolute;top:0;right:0;font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 11px;border-radius:0 12px 0 7px}
+.lv-critical{background:rgba(255,82,82,.18);color:var(--red)}
+.lv-high{background:rgba(255,140,66,.18);color:var(--orange)}
+.lv-medium{background:rgba(245,200,66,.14);color:var(--gold)}
+.risk-icon{font-size:26px;margin-bottom:11px}
+.risk-title{font-size:14px;font-weight:600;color:#fff;margin-bottom:7px}
+.risk-desc{font-size:12.5px;color:var(--text-muted);line-height:1.62;margin-bottom:11px}
+.risk-ex{font-size:11.5px;color:var(--text-dim);border-left:2px solid var(--border-light);padding-left:9px;line-height:1.52;font-style:italic}
+
+.terra-box{
+  background:linear-gradient(135deg,rgba(255,82,82,.05),rgba(255,140,66,.03));
+  border:1px solid rgba(255,82,82,.18);border-radius:var(--radius-lg);
+  padding:26px;margin-bottom:26px;
+}
+.terra-hdr{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.terra-badge{background:rgba(255,82,82,.14);color:var(--red);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:5px}
+.terra-title{font-size:15px;font-weight:700;color:#fff}
+.terra-body{font-size:13px;color:var(--text-muted);line-height:1.72}
+.terra-body strong{color:var(--red);font-weight:600}
+
+/* ── RÉGULATION ── */
+.mica-hero{
+  background:linear-gradient(135deg,rgba(45,110,253,.09),rgba(0,212,164,.05));
+  border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:28px;margin-bottom:28px;display:flex;gap:20px;align-items:flex-start;
+}
+.mica-flag{font-size:40px;flex-shrink:0}
+.mica-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff;margin-bottom:5px}
+.mica-sub{font-size:13px;color:var(--text-muted);line-height:1.62}
+
+.mica-cats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.mica-cat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px}
+.mc-name{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--blue-light);margin-bottom:3px;text-transform:uppercase}
+.mc-full{font-size:14px;font-weight:600;color:#fff;margin-bottom:8px}
+.mc-desc{font-size:12.5px;color:var(--text-muted);line-height:1.6;margin-bottom:11px}
+
+.req-list{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;margin-bottom:26px}
+.req-title{font-size:13.5px;font-weight:600;color:#fff;margin-bottom:14px}
+.req-item{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid rgba(30,45,80,.5)}
+.req-item:last-child{border:none}
+.req-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.req-text{font-size:13px;color:var(--text-muted);line-height:1.58}
+.req-text strong{color:#fff;font-weight:500}
+
+.jurisdictions{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.juris-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.juris-flag{font-size:22px;margin-bottom:7px}
+.juris-name{font-size:12.5px;font-weight:600;color:#fff;margin-bottom:3px}
+.juris-status{font-size:11.5px;margin-bottom:6px}
+.juris-detail{font-size:11.5px;color:var(--text-dim);line-height:1.52}
+.s-live{color:var(--teal)}
+.s-pilot{color:var(--gold)}
+.s-research{color:var(--text-muted)}
+
+/* ── CBDC ── */
+.vs-section{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:0;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);overflow:hidden;margin-bottom:32px;
+}
+.vs-col{padding:26px}
+.vs-col.left{background:rgba(45,110,253,.05)}
+.vs-col.right{background:rgba(0,212,164,.04)}
+.vs-divider-col{width:1px;background:var(--border);display:flex;align-items:center;justify-content:center;position:relative}
+.vs-circle{width:40px;height:40px;border-radius:50%;background:var(--navy2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:12px;font-weight:800;color:var(--text-dim);position:absolute}
+.vs-head{font-size:16px;font-weight:700;color:#fff;margin-bottom:3px}
+.vs-sub{font-size:11.5px;color:var(--text-muted);margin-bottom:14px}
+.vs-item{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid rgba(30,45,80,.5);font-size:12.5px}
+.vs-item:last-child{border:none}
+.vs-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.vs-dot.blue{background:var(--blue-light)}
+.vs-dot.teal{background:var(--teal)}
+
+.cbdc-concern{background:rgba(245,200,66,.04);border:1px solid rgba(245,200,66,.18);border-radius:var(--radius-lg);padding:22px;margin-bottom:26px}
+.cc-title{font-size:14px;font-weight:600;color:var(--gold);margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.cc-body{font-size:13px;color:var(--text-muted);line-height:1.72}
+
+.cbdc-projects{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.cbdc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.cbdc-flag{font-size:24px;margin-bottom:7px}
+.cbdc-name{font-size:13.5px;font-weight:600;color:#fff;margin-bottom:3px}
+.cbdc-status{font-size:11.5px;margin-bottom:5px}
+.cbdc-detail{font-size:11.5px;color:var(--text-dim);line-height:1.52}
+
+/* ── PERSPECTIVES ── */
+.trend-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px}
+.trend-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px}
+.trend-num{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:500;color:var(--text-dim);margin-bottom:9px}
+.trend-title{font-size:14.5px;font-weight:700;color:#fff;margin-bottom:7px}
+.trend-body{font-size:12.5px;color:var(--text-muted);line-height:1.67}
+
+.kt-item{display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid var(--border)}
+.kt-item:last-child{border:none}
+.kt-num{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:500;color:rgba(45,110,253,.28);flex-shrink:0;line-height:1;margin-top:1px;min-width:34px}
+.kt-title{font-size:14px;font-weight:600;color:#fff;margin-bottom:4px}
+.kt-body{font-size:13px;color:var(--text-muted);line-height:1.62}
+
+.conclusion-box{
+  background:linear-gradient(135deg,rgba(45,110,253,.09),rgba(0,212,164,.05));
+  border:1px solid rgba(45,110,253,.22);border-radius:var(--radius-lg);
+  padding:34px;text-align:center;
+}
+.cb-eyebrow{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:11px}
+.cb-title{font-family:'Syne',sans-serif;font-size:clamp(20px,3vw,26px);font-weight:800;color:#fff;margin-bottom:13px;line-height:1.22}
+.cb-body{font-size:14.5px;color:var(--text-muted);line-height:1.78;max-width:660px;margin:0 auto 22px;font-weight:300}
+.cb-tags{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);padding:22px 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11.5px;color:var(--text-dim);
+  max-width:1080px;margin:0 auto;
+}
+
+/* RESPONSIVE */
+@media(max-width:780px){
+  .topbar{padding:0 14px}
+  .logo{margin-right:12px}
+  .nav-tab{padding:4px 9px;font-size:11px}
+  .badge-uni{display:none}
+  .content,.content-sm{padding:32px 16px}
+  .grid-2,.grid-3,.grid-4,.mstats,.type-cards,.use-cases,
+  .risk-matrix,.mica-cats,.jurisdictions,.cbdc-projects,.trend-cards,
+  .actors-grid{grid-template-columns:1fr}
+  .vs-section{grid-template-columns:1fr}
+  .vs-divider-col{width:auto;height:1px}
+  .vs-circle{display:none}
+  .hero-stats{flex-direction:column}
+  .hero-stat{border-right:none;border-bottom:1px solid var(--border)}
+  .hero-stat:last-child{border:none}
+  .mflow{flex-direction:column;gap:7px}
+  .farr{transform:rotate(90deg)}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="logo"><div class="logo-dot"></div>Stablecoins</div>
+  <nav class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-tab="home" onclick="show('home',this)"><span class="tab-num">00</span>Accueil</button>
+    <button class="nav-tab" data-tab="def" onclick="show('def',this)"><span class="tab-num">01</span>Définition</button>
+    <button class="nav-tab" data-tab="mec" onclick="show('mec',this)"><span class="tab-num">02</span>Mécanismes</button>
+    <button class="nav-tab" data-tab="mar" onclick="show('mar',this)"><span class="tab-num">03</span>Marché</button>
+    <button class="nav-tab" data-tab="usa" onclick="show('usa',this)"><span class="tab-num">04</span>Usages</button>
+    <button class="nav-tab" data-tab="ris" onclick="show('ris',this)"><span class="tab-num">05</span>Risques</button>
+    <button class="nav-tab" data-tab="reg" onclick="show('reg',this)"><span class="tab-num">06</span>Régulation</button>
+    <button class="nav-tab" data-tab="cbd" onclick="show('cbd',this)"><span class="tab-num">07</span>CBDC</button>
+    <button class="nav-tab" data-tab="per" onclick="show('per',this)"><span class="tab-num">08</span>Perspectives</button>
+  </nav>
+  <span class="badge-uni">M2 Finance · IAE</span>
+</header>
+
+<main>
+
+<!-- 00 HOME -->
+<section class="section active" id="home">
+  <div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Présentation Académique · M2 Finance</div>
+      <h1 class="hero-title">Les <span class="accent">Stablecoins</span><br>Architecture & Enjeux</h1>
+      <p class="hero-desc">Cryptomonnaies à valeur stable à l'intersection de la finance traditionnelle et de la blockchain — contexte, mécanismes, marché, risques et régulation.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="show('def',document.querySelector('[data-tab=def]'))">Commencer la présentation →</button>
+        <button class="btn-outline" onclick="show('mar',document.querySelector('[data-tab=mar]'))">Voir le marché</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hs-num" style="color:var(--blue-light)">~230 Mds$</div><div class="hs-lbl">Capitalisation totale</div></div>
+        <div class="hero-stat"><div class="hs-num" style="color:var(--teal)">+200</div><div class="hs-lbl">Stablecoins actifs</div></div>
+        <div class="hero-stat"><div class="hs-num" style="color:var(--gold)">8 thèmes</div><div class="hs-lbl">Couverts</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 DÉFINITION -->
+<section class="section" id="def">
+  <div class="content-sm">
+    <div class="sec-label">01 — Définition & Origine</div>
+    <h2 class="sec-title">Qu'est-ce qu'un stablecoin ?</h2>
+    <p class="sec-desc">Une cryptomonnaie dont la valeur est ancrée — et les raisons historiques de son émergence.</p>
+
+    <div class="def-hero">
+      <p class="def-text">Un stablecoin est une <strong>cryptomonnaie dont la valeur est ancrée</strong> à un actif de référence stable — généralement une devise souveraine (USD, EUR), un panier d'actifs, ou une matière première. L'objectif : combiner la <strong>programmabilité et la rapidité</strong> de la blockchain avec la <strong>stabilité</strong> des actifs financiers traditionnels.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="analogy-icon">🎟️</div>
+      <div>
+        <div class="analogy-title">L'analogie du ticket de vestiaire</div>
+        <div class="analogy-body">Tu déposes 1€ au vestiaire, il te remet un ticket. Ce ticket vaut toujours 1€, est échangeable à tout moment, et peut circuler entre plusieurs personnes. Un stablecoin fonctionne identiquement — mais sur une blockchain, accessible 24h/24 depuis n'importe quel endroit du monde.</div>
+      </div>
+    </div>
+    <div class="analogy-box">
+      <div class="analogy-icon">📉</div>
+      <div>
+        <div class="analogy-title">Le problème des cryptomonnaies volatiles</div>
+        <div class="analogy-body">Bitcoin peut perdre 40% de sa valeur en une semaine. Aucune entreprise ne peut fixer ses prix, aucun salarié ne peut être payé en BTC si la valeur change chaque heure. Le stablecoin résout ce problème fondamental de volatilité tout en conservant les avantages de la technologie blockchain.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sec-label">Chronologie</div>
+    <h3 style="font-size:17px;font-weight:700;color:#fff;margin-bottom:22px">Genèse et évolution 2014–2024</h3>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2014</div><div class="tl-title">Naissance de Tether (USDT)</div><div class="tl-body">Premier stablecoin indexé sur le dollar américain. Rapidement adopté sur les plateformes d'échange pour disposer d'un "pseudo-dollar" on-chain sans conversion bancaire.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2017–2018</div><div class="tl-title">Essor de la DeFi — MakerDAO lance DAI</div><div class="tl-body">Premier stablecoin décentralisé, collatéralisé par de l'ETH via smart contracts. La DeFi positionne les stablecoins comme infrastructure de base de la finance décentralisée.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2019</div><div class="tl-title">Projet Libra / Diem de Facebook</div><div class="tl-body">Meta annonce un stablecoin mondial indexé sur un panier de devises. Réaction immédiate des régulateurs qui accélèrent leurs réflexions — point de bascule politique mondial.</div></div>
+      <div class="tl-item"><div class="tl-dot teal"></div><div class="tl-year">Mai 2022</div><div class="tl-title">Effondrement de TerraUST — Crise des algorithmiques</div><div class="tl-body">TerraUST perd 99% de sa valeur en 72h, emportant 40 milliards de dollars. Crise de confiance majeure qui précipite la réglementation mondiale sur les stablecoins algorithmiques.</div></div>
+      <div class="tl-item"><div class="tl-dot teal"></div><div class="tl-year">Juin 2024</div><div class="tl-title">Entrée en vigueur de MiCA en Europe</div><div class="tl-body">Le règlement européen Markets in Crypto-Assets crée le premier cadre réglementaire harmonisé pour les stablecoins dans l'Union Européenne. Standard mondial de référence.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 MÉCANISMES -->
+<section class="section" id="mec">
+  <div class="content">
+    <div class="sec-label">02 — Mécanismes</div>
+    <h2 class="sec-title">Comment ça fonctionne ?</h2>
+    <p class="sec-desc">Les trois grandes architectures qui permettent à un token de maintenir un prix stable, avec leurs compromis.</p>
+
+    <div class="mflow">
+      <div class="fstep"><div class="ficon">👤</div><div class="flabel">Utilisateur</div><div class="fsub">Dépose 1 USD</div></div>
+      <div class="farr">→</div>
+      <div class="fstep hl"><div class="ficon-w"><div class="ficon">🏦</div></div><div class="flabel">Émetteur</div><div class="fsub">Garde en réserve</div></div>
+      <div class="farr">→</div>
+      <div class="fstep"><div class="ficon">🪙</div><div class="flabel">Émission</div><div class="fsub">1 token créé</div></div>
+      <div class="farr">→</div>
+      <div class="fstep"><div class="ficon">🌐</div><div class="flabel">Circulation</div><div class="fsub">Blockchain 24/7</div></div>
+      <div class="farr">→</div>
+      <div class="fstep"><div class="ficon">🔄</div><div class="flabel">Rachat</div><div class="fsub">Retour 1:1 garanti</div></div>
+    </div>
+
+    <div class="type-cards">
+      <div class="type-card fiat">
+        <div class="type-icon">🏛️</div>
+        <div class="type-name">Collatéralisé fiat</div>
+        <div class="type-desc">Chaque token est adossé à 1 unité de devise réelle détenue sur des comptes bancaires ou en titres très liquides (T-Bills, dépôts). L'émetteur promet un rachat 1:1 à tout moment.</div>
+        <div class="type-examples"><span class="tag tag-blue">USDT</span><span class="tag tag-blue">USDC</span><span class="tag tag-blue">PYUSD</span></div>
+      </div>
+      <div class="type-card crypto">
+        <div class="type-icon">⛓️</div>
+        <div class="type-name">Crypto-collatéralisé</div>
+        <div class="type-desc">Le collatéral est constitué d'autres cryptomonnaies. Pour compenser la volatilité, les positions sont sur-collatéralisées (≥ 150%). Des smart contracts liquident automatiquement en cas de chute.</div>
+        <div class="type-examples"><span class="tag tag-teal">DAI</span><span class="tag tag-teal">LUSD</span></div>
+      </div>
+      <div class="type-card algo">
+        <div class="type-icon">⚙️</div>
+        <div class="type-name">Algorithmique</div>
+        <div class="type-desc">Aucune réserve classique. Un algorithme ajuste l'offre de tokens en circulation (mint/burn) selon l'écart entre le prix de marché et la cible. Forte dépendance à la confiance.</div>
+        <div class="type-examples"><span class="tag tag-orange">TerraUST ✗</span><span class="tag tag-orange">Frax</span></div>
+      </div>
+    </div>
+
+    <div class="collat-box">
+      <div class="collat-title">Niveau de collatéralisation selon le type</div>
+      <div class="ce-row"><div class="ce-label">Fiat-backed (USDC)</div><div class="ce-bar"><div class="ce-fill" style="width:100%;background:linear-gradient(90deg,#2D6EFD,#4F8EFF)"></div></div><div class="ce-val">100%</div></div>
+      <div class="ce-row"><div class="ce-label">Crypto-backed (DAI)</div><div class="ce-bar"><div class="ce-fill" style="width:100%;background:linear-gradient(90deg,#00D4A4,#00A882)"></div></div><div class="ce-val">150%+</div></div>
+      <div class="ce-row"><div class="ce-label">Fiat-backed (USDT)</div><div class="ce-bar"><div class="ce-fill" style="width:95%;background:linear-gradient(90deg,#2D6EFD,#4F8EFF)"></div></div><div class="ce-val">~95%</div></div>
+      <div class="ce-row"><div class="ce-label">Algorithmique (TerraUST)</div><div class="ce-bar"><div class="ce-fill" style="width:15%;background:linear-gradient(90deg,#FF5252,#FF8C42)"></div></div><div class="ce-val">&lt;20%</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 MARCHÉ -->
+<section class="section" id="mar">
+  <div class="content">
+    <div class="sec-label">03 — Marché</div>
+    <h2 class="sec-title">Taille & Dynamique du marché</h2>
+    <p class="sec-desc">Un marché de plusieurs centaines de milliards, dominé par quelques acteurs majeurs, en croissance constante depuis 2019.</p>
+
+    <div class="mstats">
+      <div class="mstat"><div class="mstat-num" style="color:var(--blue-light)">~230 Mds$</div><div class="mstat-lbl">Capitalisation totale</div></div>
+      <div class="mstat"><div class="mstat-num" style="color:var(--teal)">+200</div><div class="mstat-lbl">Stablecoins actifs</div></div>
+      <div class="mstat"><div class="mstat-num" style="color:var(--gold)">67%</div><div class="mstat-lbl">Part USDT</div></div>
+      <div class="mstat"><div class="mstat-num" style="color:var(--orange)">2019→</div><div class="mstat-lbl">Croissance continue</div></div>
+    </div>
+
+    <div class="mshare">
+      <div class="mshare-title">Parts de marché des principaux stablecoins</div>
+      <div class="bar-item"><div class="bar-header"><div class="bar-name">USDT — Tether</div><div class="bar-info"><span class="tag tag-blue">Fiat-backed</span><span class="bar-pct">67%</span></div></div><div class="bar-track"><div class="bar-fill" style="width:67%;background:linear-gradient(90deg,#2D6EFD,#4F8EFF)"></div></div></div>
+      <div class="bar-item"><div class="bar-header"><div class="bar-name">USDC — Circle</div><div class="bar-info"><span class="tag tag-blue">Fiat-backed</span><span class="bar-pct">20%</span></div></div><div class="bar-track"><div class="bar-fill" style="width:20%;background:linear-gradient(90deg,#00D4A4,#00A882)"></div></div></div>
+      <div class="bar-item"><div class="bar-header"><div class="bar-name">DAI — MakerDAO</div><div class="bar-info"><span class="tag tag-teal">Crypto-coll.</span><span class="bar-pct">4%</span></div></div><div class="bar-track"><div class="bar-fill" style="width:4%;background:var(--purple);min-width:3%"></div></div></div>
+      <div class="bar-item"><div class="bar-header"><div class="bar-name">PYUSD — PayPal</div><div class="bar-info"><span class="tag tag-orange">Fiat-backed</span><span class="bar-pct">2%</span></div></div><div class="bar-track"><div class="bar-fill" style="width:2%;background:var(--orange);min-width:2%"></div></div></div>
+      <div class="bar-item"><div class="bar-header"><div class="bar-name">Autres</div><div class="bar-info"><span class="tag tag-gold">Divers</span><span class="bar-pct">7%</span></div></div><div class="bar-track"><div class="bar-fill" style="width:7%;background:#4A5878"></div></div></div>
+    </div>
+
+    <div class="sec-label" style="margin-bottom:18px">Principaux acteurs</div>
+    <div class="actors-grid">
+      <div class="actor-card">
+        <div class="actor-logo" style="background:rgba(45,110,253,.14);color:var(--blue-light)">₮</div>
+        <div><div class="actor-name">Tether (USDT)</div><div class="actor-sub">Leader mondial en capitalisation et volume. Réserves mixtes (cash, titres). Historique de controverses sur la transparence, mais adoption massive mondiale.</div><div class="actor-tags"><span class="tag tag-blue">Fiat-backed</span><span class="tag tag-gold">#1 marché</span></div></div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-logo" style="background:rgba(0,212,164,.11);color:var(--teal)">$</div>
+        <div><div class="actor-name">Circle (USDC)</div><div class="actor-sub">Positionné sur la transparence et la conformité réglementaire. Réserves 1:1 en cash et T-Bills. Audits mensuels Deloitte. Choix institutionnel sous MiCA.</div><div class="actor-tags"><span class="tag tag-teal">Audité</span><span class="tag tag-blue">Institutionnel</span></div></div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-logo" style="background:rgba(167,139,250,.11);color:var(--purple)">◈</div>
+        <div><div class="actor-name">MakerDAO (DAI)</div><div class="actor-sub">DAO pionnière, premier stablecoin décentralisé. Collatéral hybride (crypto + RWA tokenisés). Gouvernance par vote des détenteurs de MKR.</div><div class="actor-tags"><span class="tag tag-purple">DAO</span><span class="tag tag-teal">Décentralisé</span></div></div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-logo" style="background:rgba(255,140,66,.11);color:var(--orange)">P</div>
+        <div><div class="actor-name">PayPal (PYUSD)</div><div class="actor-sub">Première incursion d'un géant des paiements dans les stablecoins. Intégré dans PayPal et Venmo. Vise l'adoption massive des particuliers.</div><div class="actor-tags"><span class="tag tag-orange">Grand public</span><span class="tag tag-blue">Régulé</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 USAGES -->
+<section class="section" id="usa">
+  <div class="content">
+    <div class="sec-label">04 — Usages</div>
+    <h2 class="sec-title">À quoi servent les stablecoins ?</h2>
+    <p class="sec-desc">Des cas d'usage concrets qui expliquent la croissance continue du marché depuis 2019.</p>
+
+    <div class="use-cases">
+      <div class="use-card">
+        <div class="use-icon">📊</div>
+        <div class="use-title">Trading & Collatéral</div>
+        <div class="use-desc">Unité de compte et collatéral sur les bourses crypto (spot, dérivés, futures). USDT concentre l'essentiel de la liquidité mondiale. Permet de rester en position sans conversion bancaire.</div>
+        <div class="use-example">💡 Un trader conserve 100K USDT entre deux positions — disponibilité immédiate, zéro frais de conversion.</div>
+      </div>
+      <div class="use-card">
+        <div class="use-icon">🌍</div>
+        <div class="use-title">Transferts internationaux</div>
+        <div class="use-desc">Envoi quasi-instantané 24h/24, 7j/7, avec des frais infimes comparés aux canaux bancaires traditionnels. Atout majeur pour les diasporas et les marchés émergents.</div>
+        <div class="use-example">💡 1 000 USDC envoyés de France au Sénégal en 30 secondes pour &lt;1$. Western Union : 3–5 jours, 5–8% de frais.</div>
+      </div>
+      <div class="use-card">
+        <div class="use-icon">🏗️</div>
+        <div class="use-title">Finance décentralisée (DeFi)</div>
+        <div class="use-desc">Prêts, emprunts, pools de liquidité, yield farming. Les stablecoins sont le numéraire de base de tout l'écosystème DeFi — collatéral et actif de référence.</div>
+        <div class="use-example">💡 Déposer 10K DAI dans un protocole DeFi et générer 4–8% de rendement annuel, sans intermédiaire bancaire.</div>
+      </div>
+      <div class="use-card">
+        <div class="use-icon">💳</div>
+        <div class="use-title">Paiements & Fintech</div>
+        <div class="use-desc">Intégration directe de USDC dans des réseaux de paiement. PYUSD par PayPal. Adoption forte dans les pays à forte inflation (Argentine, Turquie, Venezuela).</div>
+        <div class="use-example">💡 En Argentine, des salariés demandent à être partiellement payés en USDT pour se protéger de l'inflation du peso.</div>
+      </div>
+      <div class="use-card">
+        <div class="use-icon">🏢</div>
+        <div class="use-title">Trésorerie d'entreprise</div>
+        <div class="use-desc">Gestion de trésorerie on-chain via stablecoins couplés à des T-Bills tokenisés. Rendement en temps réel, disponibilité instantanée, sans passer par les fonds monétaires traditionnels.</div>
+        <div class="use-example">💡 Une startup crypto conserve sa trésorerie en USDC adossé à des T-Bills tokenisés — liquidité immédiate + rendement ~5%.</div>
+      </div>
+      <div class="use-card">
+        <div class="use-icon">⚡</div>
+        <div class="use-title">Tokenisation d'actifs réels</div>
+        <div class="use-desc">Combinaison stablecoins + RWA (Real World Assets) pour créer des produits hybrides : obligations tokenisées, immobilier fractionné, fonds monétaires on-chain.</div>
+        <div class="use-example">💡 MakerDAO intègre des T-Bills américains tokenisés comme collatéral pour DAI — pont direct entre TradFi et DeFi.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <h3 style="font-size:17px;font-weight:700;color:#fff;margin-bottom:22px">Tableau comparatif des principaux stablecoins</h3>
+    <div style="overflow-x:auto;border-radius:var(--radius-lg);border:1px solid var(--border)">
+      <table class="ctable" style="min-width:680px">
+        <thead><tr><th>Stablecoin</th><th>Type</th><th>Collatéral</th><th>Gouvernance</th><th>Transparence</th><th>Force clé</th><th>Risque principal</th></tr></thead>
+        <tbody>
+          <tr><td><span class="name">USDT</span></td><td><span class="tag tag-blue">Fiat</span></td><td>Cash + titres divers</td><td>Tether Ltd</td><td><span class="mid">⚠ Partielle</span></td><td>Liquidité mondiale, #1</td><td>Opacité réserves</td></tr>
+          <tr><td><span class="name">USDC</span></td><td><span class="tag tag-blue">Fiat</span></td><td>Cash + T-Bills 1:1</td><td>Circle / Coinbase</td><td><span class="ok">✓ Mensuel Deloitte</span></td><td>Conformité, institutionnel</td><td>Centralisation US</td></tr>
+          <tr><td><span class="name">DAI</span></td><td><span class="tag tag-teal">Crypto</span></td><td>Crypto + RWA tokenisés</td><td>DAO MakerDAO</td><td><span class="ok">✓ On-chain temps réel</span></td><td>Décentralisation</td><td>Complexité, liquidations</td></tr>
+          <tr><td><span class="name">LUSD</span></td><td><span class="tag tag-teal">Crypto</span></td><td>ETH uniquement (&gt;110%)</td><td>Protocole Liquity</td><td><span class="ok">✓ On-chain</span></td><td>Ultra-décentralisé</td><td>Dépendance ETH</td></tr>
+          <tr><td><span class="name">PYUSD</span></td><td><span class="tag tag-blue">Fiat</span></td><td>Cash + titres courts</td><td>PayPal Inc.</td><td><span class="ok">✓ Régulé US</span></td><td>Paiements grand public</td><td>Écosystème fermé</td></tr>
+          <tr><td><span class="name">TerraUST</span></td><td><span class="tag tag-orange">Algo</span></td><td>Aucun (algorithme)</td><td>Terraform Labs</td><td><span class="ko">✗ Effondré 2022</span></td><td>—</td><td><span class="ko">Perte totale en 72h</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 05 RISQUES -->
+<section class="section" id="ris">
+  <div class="content">
+    <div class="sec-label">05 — Risques</div>
+    <h2 class="sec-title">Analyse des risques</h2>
+    <p class="sec-desc">Les stablecoins se situent à l'intersection de la finance traditionnelle et des crypto-actifs — cinq risques structurels à maîtriser.</p>
+
+    <div class="terra-box">
+      <div class="terra-hdr"><span class="terra-badge">Cas d'étude</span><div class="terra-title">L'effondrement de TerraUST — Mai 2022</div></div>
+      <div class="terra-body">TerraUST était le 3ème stablecoin mondial avec 18 milliards de dollars de capitalisation. Son mécanisme algorithmique reposait sur LUNA, son token frère. En mai 2022, une série de ventes massives déclenche une <strong>spirale de mort</strong> : UST perd son ancrage → les détenteurs vendent → LUNA s'effondre → les réserves fondent → UST s'effondre davantage. <strong>40 milliards de dollars évaporés en 72 heures</strong>. Cet événement a précipité la réglementation mondiale — les stablecoins algorithmiques sont désormais exclus du cadre MiCA européen.</div>
+    </div>
+
+    <div class="risk-matrix">
+      <div class="risk-card"><span class="risk-level lv-critical">Critique</span><div class="risk-icon">💸</div><div class="risk-title">Risque de solvabilité / réserves</div><div class="risk-desc">Si les actifs de réserve perdent de la valeur ou sont illiquides, l'émetteur ne peut pas honorer les rachats 1:1. Risque amplifié pour les modèles partiellement collatéralisés.</div><div class="risk-ex">Controverse Tether : pendant des années, la composition exacte des réserves est restée opaque, soulevant des doutes sur la capacité de rachat intégral.</div></div>
+      <div class="risk-card"><span class="risk-level lv-critical">Critique</span><div class="risk-icon">🏃</div><div class="risk-title">Risque de ruée bancaire</div><div class="risk-desc">Une perte de confiance peut provoquer des demandes de rachat massives et simultanées. L'émetteur est contraint de liquider ses réserves en urgence, contaminant d'autres marchés.</div><div class="risk-ex">Si Tether subissait un bank run, la liquidation de ses Treasuries pourrait impacter le marché monétaire américain — Tether est devenu un investisseur systémique.</div></div>
+      <div class="risk-card"><span class="risk-level lv-high">Élevé</span><div class="risk-icon">🐛</div><div class="risk-title">Risque technologique</div><div class="risk-desc">Bugs de code, hacks, erreurs d'intégration avec d'autres protocoles. La complexité DeFi multiplie les surfaces d'attaque. Problèmes de garde des actifs de réserve.</div><div class="risk-ex">Mars 2023 : USDC perd son peg à 0,87$ pendant 48h après la faillite de Silicon Valley Bank où Circle détenait 3,3 Mds$.</div></div>
+      <div class="risk-card"><span class="risk-level lv-high">Élevé</span><div class="risk-icon">⚖️</div><div class="risk-title">Risque réglementaire</div><div class="risk-desc">Interdictions locales, délistings imposés, sanctions KYC/AML, cadres en mutation rapide. Les stablecoins non conformes à MiCA ont été retirés des plateformes régulées européennes.</div><div class="risk-ex">USDT a été délisté de Bitstamp et d'autres exchanges régulés européens fin 2024 pour non-conformité à MiCA.</div></div>
+      <div class="risk-card"><span class="risk-level lv-medium">Modéré</span><div class="risk-icon">🌊</div><div class="risk-title">Risque systémique & contagion</div><div class="risk-desc">Un stablecoin de taille systémique qui perd son ancrage peut propager ses effets à l'ensemble de la DeFi et aux marchés crypto — voire aux marchés traditionnels interconnectés.</div><div class="risk-ex">L'effondrement de TerraUST a entraîné en cascade la faillite de Three Arrows Capital, Celsius, BlockFi et FTX.</div></div>
+      <div class="risk-card"><span class="risk-level lv-medium">Modéré</span><div class="risk-icon">🏛️</div><div class="risk-title">Risque d'interconnexion bancaire</div><div class="risk-desc">Les émetteurs fiat-backed détiennent des milliards en dépôts bancaires, créant une dépendance au système bancaire traditionnel et une exposition aux crises bancaires.</div><div class="risk-ex">L'affaire SVB a démontré qu'un stablecoin "stable" peut perdre 13% de sa valeur en 48h à cause d'une faillite bancaire externe.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 RÉGULATION -->
+<section class="section" id="reg">
+  <div class="content">
+    <div class="sec-label">06 — Cadre réglementaire</div>
+    <h2 class="sec-title">MiCA & Régulation mondiale</h2>
+    <p class="sec-desc">L'Europe a créé le premier cadre harmonisé mondial — une référence pour les autres juridictions.</p>
+
+    <div class="mica-hero">
+      <div class="mica-flag">🇪🇺</div>
+      <div>
+        <div class="mica-title">Règlement MiCA — Markets in Crypto-Assets</div>
+        <div class="mica-sub">En vigueur depuis le <strong style="color:#fff">30 juin 2024</strong> pour les stablecoins. Premier cadre réglementaire harmonisé dans l'UE. S'applique à tout émetteur souhaitant offrir des tokens à des résidents européens, quelle que soit sa localisation géographique.</div>
+      </div>
+    </div>
+
+    <div class="mica-cats">
+      <div class="mica-cat"><div class="mc-name">ART</div><div class="mc-full">Asset-Referenced Tokens</div><div class="mc-desc">Tokens référencés à un panier d'actifs, de devises ou de matières premières. Supervision renforcée par l'EBA pour les ARTs "significatifs" (capitalisation &gt; 5 Mds€).</div><div style="display:flex;gap:6px"><span class="tag tag-blue">Multi-devises</span><span class="tag tag-gold">Supervision EBA</span></div></div>
+      <div class="mica-cat"><div class="mc-name">EMT</div><div class="mc-full">E-Money Tokens</div><div class="mc-desc">Tokens indexés sur une seule devise officielle (USDC = USD, EURC = EUR). Traités comme de la monnaie électronique — cadre le plus strict, proche des établissements de paiement.</div><div style="display:flex;gap:6px"><span class="tag tag-teal">Monnaie unique</span><span class="tag tag-blue">Agrément EME</span></div></div>
+    </div>
+
+    <div class="req-list">
+      <div class="req-title">Exigences clés imposées par MiCA</div>
+      <div class="req-item"><div class="req-icon">📋</div><div class="req-text"><strong>Autorisation préalable</strong> — L'émetteur doit obtenir un agrément d'une autorité nationale compétente (AMF en France) avant tout lancement en Europe.</div></div>
+      <div class="req-item"><div class="req-icon">📄</div><div class="req-text"><strong>White paper obligatoire</strong> — Publication d'un document détaillant les caractéristiques du token, les droits des porteurs et les risques. Responsabilité civile de l'émetteur engagée.</div></div>
+      <div class="req-item"><div class="req-icon">🔐</div><div class="req-text"><strong>Réserves 1:1 en actifs liquides</strong> — Les réserves doivent être conservées séparément, investies en actifs de haute qualité. Aucune utilisation des fonds des porteurs pour d'autres activités.</div></div>
+      <div class="req-item"><div class="req-icon">📊</div><div class="req-text"><strong>Audits & stress tests réguliers</strong> — Attestations par auditeurs indépendants, tests de liquidité sous scénarios de stress, politiques de gestion des risques documentées et publiques.</div></div>
+      <div class="req-item"><div class="req-icon">🔄</div><div class="req-text"><strong>Droit de rachat à tout moment</strong> — L'émetteur doit permettre le remboursement à la valeur nominale en monnaie fiduciaire, sans délai excessif ni pénalité pour le porteur.</div></div>
+      <div class="req-item"><div class="req-icon">🚫</div><div class="req-text"><strong>Interdiction des intérêts</strong> — Les EMTs ne peuvent pas verser de rendements aux détenteurs, pour éviter la concurrence avec les dépôts bancaires et le "shadow banking".</div></div>
+      <div class="req-item"><div class="req-icon">⛔</div><div class="req-text"><strong>Stablecoins algorithmiques exclus</strong> — MiCA exclut explicitement les stablecoins non adossés à des actifs de référence. Ce modèle est de facto interdit dans l'Union Européenne.</div></div>
+    </div>
+
+    <div class="sec-label" style="margin-bottom:18px">Panorama mondial</div>
+    <div class="jurisdictions">
+      <div class="juris-card"><div class="juris-flag">🇪🇺</div><div class="juris-name">Union Européenne</div><div class="juris-status s-live">✓ MiCA — En vigueur depuis 2024</div><div class="juris-detail">Cadre complet et harmonisé. USDT délisté de certaines plateformes. Standard mondial de référence.</div></div>
+      <div class="juris-card"><div class="juris-flag">🇺🇸</div><div class="juris-name">États-Unis</div><div class="juris-status s-pilot">⟳ En cours de législation</div><div class="juris-detail">GENIUS Act, STABLE Act en discussion. La Fed pousse pour un agrément bancaire obligatoire.</div></div>
+      <div class="juris-card"><div class="juris-flag">🇬🇧</div><div class="juris-name">Royaume-Uni</div><div class="juris-status s-pilot">⟳ Cadre en consultation FCA</div><div class="juris-detail">Régime post-Brexit en développement, s'inspirant de MiCA mais avec plus de flexibilité.</div></div>
+      <div class="juris-card"><div class="juris-flag">🇸🇬</div><div class="juris-name">Singapour</div><div class="juris-status s-live">✓ MAS Framework — Actif</div><div class="juris-detail">Agrément obligatoire, réserves 100%, remboursement sous 5 jours. Hub crypto régional.</div></div>
+      <div class="juris-card"><div class="juris-flag">🇭🇰</div><div class="juris-name">Hong Kong</div><div class="juris-status s-pilot">⟳ Régime en déploiement HKMA</div><div class="juris-detail">Autorisation pour stablecoins fiat-referenced. Ambition de hub crypto asiatique.</div></div>
+      <div class="juris-card"><div class="juris-flag">🌍</div><div class="juris-name">Marchés émergents</div><div class="juris-status s-research">⚠ Situation très contrastée</div><div class="juris-detail">Certains accueillants (El Salvador), d'autres interdisent (Chine). Risque de dollarisation numérique.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 CBDC -->
+<section class="section" id="cbd">
+  <div class="content">
+    <div class="sec-label">07 — Banques centrales & CBDC</div>
+    <h2 class="sec-title">Stablecoins vs Monnaies numériques de banque centrale</h2>
+    <p class="sec-desc">Les stablecoins utilisent la crédibilité des devises souveraines sans passer par les bilans des banques centrales — un paradoxe qui soulève des enjeux fondamentaux.</p>
+
+    <div class="vs-section">
+      <div class="vs-col left">
+        <div class="vs-head">🪙 Stablecoins privés</div>
+        <div class="vs-sub">Émis par des acteurs privés ou des protocoles</div>
+        <div class="vs-item"><div class="vs-dot blue"></div><span>Émis par Tether, Circle, MakerDAO, PayPal…</span></div>
+        <div class="vs-item"><div class="vs-dot blue"></div><span>Accessibles immédiatement, déjà adoptés mondialement</span></div>
+        <div class="vs-item"><div class="vs-dot blue"></div><span>Programmables via smart contracts</span></div>
+        <div class="vs-item"><div class="vs-dot blue"></div><span>Risque de défaut de l'émetteur</span></div>
+        <div class="vs-item"><div class="vs-dot blue"></div><span>Peuvent opérer partiellement hors du système bancaire</span></div>
+        <div class="vs-item"><div class="vs-dot blue"></div><span>Sous encadrement MiCA / réglementation nationale</span></div>
+      </div>
+      <div class="vs-divider-col"><div class="vs-circle">VS</div></div>
+      <div class="vs-col right">
+        <div class="vs-head">🏛️ CBDC (euro / dollar numérique)</div>
+        <div class="vs-sub">Émis directement par les banques centrales</div>
+        <div class="vs-item"><div class="vs-dot teal"></div><span>BCE (euro numérique), Fed (recherche), BPC (e-CNY déployé)</span></div>
+        <div class="vs-item"><div class="vs-dot teal"></div><span>En cours de développement ou pilotes limités</span></div>
+        <div class="vs-item"><div class="vs-dot teal"></div><span>Monnaie souveraine — zéro risque de défaut</span></div>
+        <div class="vs-item"><div class="vs-dot teal"></div><span>Contrôle total de la politique monétaire</span></div>
+        <div class="vs-item"><div class="vs-dot teal"></div><span>Potentielles capacités de programmabilité conditionnelle</span></div>
+        <div class="vs-item"><div class="vs-dot teal"></div><span>Soulève des questions de surveillance et de vie privée</span></div>
+      </div>
+    </div>
+
+    <div class="cbdc-concern">
+      <div class="cc-title">⚠️ Préoccupations de la BCE et de la Fed</div>
+      <div class="cc-body">Si une part significative des dépôts bancaires migre vers des stablecoins privés, les banques perdent une source clé de financement. Un "bank run numérique" sur Tether forcerait des ventes massives de T-Bills américains, contaminant le marché monétaire. Par ailleurs, les stablecoins en dollar renforcent l'hégémonie du dollar numérique, au détriment de la souveraineté monétaire européenne — d'où l'accélération du projet d'euro numérique par la BCE.</div>
+    </div>
+
+    <div class="sec-label" style="margin-bottom:18px">Projets CBDC dans le monde</div>
+    <div class="cbdc-projects">
+      <div class="cbdc-card"><div class="cbdc-flag">🇨🇳</div><div class="cbdc-name">e-CNY (Digital Yuan)</div><div class="cbdc-status s-live">● Déployé — 260M utilisateurs</div><div class="cbdc-detail">Première grande CBDC en déploiement réel. Tests dans 26 provinces. Ambition d'usage international pour réduire la dépendance au dollar.</div></div>
+      <div class="cbdc-card"><div class="cbdc-flag">🇪🇺</div><div class="cbdc-name">Euro numérique</div><div class="cbdc-status s-pilot">◑ Phase de préparation 2025–2027</div><div class="cbdc-detail">BCE en phase préparatoire. Objectifs : inclusion financière, souveraineté monétaire, concurrent aux stablecoins et aux Big Tech dans les paiements.</div></div>
+      <div class="cbdc-card"><div class="cbdc-flag">🇺🇸</div><div class="cbdc-name">Dollar numérique</div><div class="cbdc-status s-research">○ Recherche — Décision politique en attente</div><div class="cbdc-detail">Fort débat politique : certains parlementaires s'y opposent, préférant réguler les stablecoins privés. FedNow comme étape intermédiaire.</div></div>
+      <div class="cbdc-card"><div class="cbdc-flag">🇧🇸</div><div class="cbdc-name">Sand Dollar (Bahamas)</div><div class="cbdc-status s-live">● Première CBDC mondiale — 2020</div><div class="cbdc-detail">Première CBDC au monde. Objectif : inclusion financière pour les îles éloignées. Adoption limitée mais cas d'étude mondial de référence.</div></div>
+      <div class="cbdc-card"><div class="cbdc-flag">🇮🇳</div><div class="cbdc-name">e-Rupee</div><div class="cbdc-status s-pilot">◑ Pilote — 1M+ utilisateurs</div><div class="cbdc-detail">Reserve Bank of India en phase pilote depuis 2022. Déploiement retail et wholesale. Surveillance stricte des stablecoins étrangers.</div></div>
+      <div class="cbdc-card"><div class="cbdc-flag">🇧🇷</div><div class="cbdc-name">Drex</div><div class="cbdc-status s-pilot">◑ Pilote DeFi — 2024</div><div class="cbdc-detail">CBDC wholesale brésilienne avec composante DeFi native. Un des projets CBDC les plus innovants techniquement, utilisant la tokenisation d'actifs réels.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 PERSPECTIVES -->
+<section class="section" id="per">
+  <div class="content-sm">
+    <div class="sec-label">08 — Perspectives & Conclusion</div>
+    <h2 class="sec-title">Tendances & Points clés</h2>
+    <p class="sec-desc">Les grandes forces qui façonneront l'évolution des stablecoins dans les prochaines années — et les leçons à retenir.</p>
+
+    <div class="trend-cards">
+      <div class="trend-card"><div class="trend-num">TENDANCE 01</div><div class="trend-title">Montée des stablecoins régulés</div><div class="trend-body">USDC, PYUSD et les stablecoins en euro bénéficient de MiCA comme levier compétitif. La conformité réglementaire devient un avantage différenciant pour capter les institutions financières. USDT pourrait perdre des parts de marché significatives en Europe.</div></div>
+      <div class="trend-card"><div class="trend-num">TENDANCE 02</div><div class="trend-title">Pression croissante des CBDC</div><div class="trend-body">L'euro numérique de la BCE (horizon 2027) pourrait concurrencer directement les stablecoins fiat-backed pour les paiements de détail. Les stablecoins se repositionneraient alors sur la DeFi, la programmabilité avancée et les usages cross-chain.</div></div>
+      <div class="trend-card"><div class="trend-num">TENDANCE 03</div><div class="trend-title">Tokenisation des actifs réels (RWA)</div><div class="trend-body">La convergence stablecoins + T-Bills tokenisés + obligations tokenisées crée une nouvelle infrastructure financière hybride. BlackRock, Fidelity et Franklin Templeton ont lancé des fonds monétaires tokenisés on-chain — signal fort d'adoption institutionnelle.</div></div>
+      <div class="trend-card"><div class="trend-num">TENDANCE 04</div><div class="trend-title">Enjeu géopolitique du dollar numérique</div><div class="trend-body">Les stablecoins en USD renforcent l'hégémonie du dollar dans les paiements numériques mondiaux — "dollarisation numérique". L'Europe tente de contre-balancer avec des stablecoins en euro et l'euro numérique. Enjeu de souveraineté monétaire majeur.</div></div>
+    </div>
+
+    <div class="sec-label" style="margin-bottom:18px">Points clés à retenir</div>
+    <div class="kt-item"><div class="kt-num">01</div><div><div class="kt-title">Un outil devenu infrastructure financière mondiale</div><div class="kt-body">Les stablecoins ne sont plus une curiosité crypto — avec 230 milliards de dollars en circulation, ils sont devenus une couche d'infrastructure critique pour le trading, les paiements et la finance décentralisée. Des géants comme PayPal, BlackRock et Visa les intègrent désormais dans leurs offres.</div></div></div>
+    <div class="kt-item"><div class="kt-num">02</div><div><div class="kt-title">Des risques structurels qui justifient une réglementation ambitieuse</div><div class="kt-body">La faillite de TerraUST, la déstabilisation d'USDC par SVB et l'opacité de Tether illustrent les vulnérabilités du modèle. MiCA en Europe représente une réponse réglementaire de premier plan — reprise comme modèle par Singapour, le Royaume-Uni et d'autres juridictions.</div></div></div>
+    <div class="kt-item"><div class="kt-num">03</div><div><div class="kt-title">La question fondamentale : qui contrôle la monnaie ?</div><div class="kt-body">Les stablecoins utilisent la valeur et la crédibilité des devises souveraines sans passer par les banques centrales ni les banques commerciales. Ce désintermédiation soulève une question politique fondamentale sur la souveraineté monétaire — et force BCE, Fed et BRI à repenser l'architecture du système monétaire international à l'ère numérique.</div></div></div>
+
+    <div style="height:32px"></div>
+
+    <div class="conclusion-box">
+      <div class="cb-eyebrow">Message final</div>
+      <div class="cb-title">Les stablecoins redéfinissent l'architecture monétaire mondiale</div>
+      <div class="cb-body">Entre monnaie privée et outil de politique publique, entre innovation financière et risque systémique, les stablecoins occupent désormais un espace que ni les banques, ni les banques centrales, ni les régulateurs ne peuvent ignorer. Leur évolution dans la prochaine décennie façonnera directement la structure du système financier international.</div>
+      <div class="cb-tags">
+        <span class="tag tag-blue">Finance numérique</span>
+        <span class="tag tag-teal">DeFi</span>
+        <span class="tag tag-gold">Souveraineté monétaire</span>
+        <span class="tag tag-purple">Tokenisation RWA</span>
+        <span class="tag tag-orange">Régulation MiCA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section" id="sepa">
+<div class="content">
+<h2 style="margin-bottom:10px">Stablecoins vs SEPA</h2>
+<p style="max-width:800px;color:var(--text-muted)">Comparaison entre le système de paiement bancaire européen et les paiements basés sur blockchain.</p>
+
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:30px">
+
+<div style="background:var(--card);padding:20px;border-radius:var(--radius);border:1px solid var(--border)">
+<h3 style="color:var(--gold);margin-bottom:10px">Infrastructure</h3>
+<p><b>SEPA :</b> réseau bancaire européen</p>
+<p><b>Stablecoins :</b> blockchain publique</p>
+</div>
+
+<div style="background:var(--card);padding:20px;border-radius:var(--radius);border:1px solid var(--border)">
+<h3 style="color:var(--teal);margin-bottom:10px">Disponibilité</h3>
+<p><b>SEPA :</b> horaires bancaires</p>
+<p><b>Stablecoins :</b> 24h/24 et 7j/7</p>
+</div>
+
+<div style="background:var(--card);padding:20px;border-radius:var(--radius);border:1px solid var(--border)">
+<h3 style="color:var(--blue);margin-bottom:10px">Vitesse</h3>
+<p><b>SEPA :</b> secondes à plusieurs heures</p>
+<p><b>Stablecoins :</b> quelques secondes</p>
+</div>
+
+<div style="background:var(--card);padding:20px;border-radius:var(--radius);border:1px solid var(--border)">
+<h3 style="color:var(--purple);margin-bottom:10px">Intermédiaires</h3>
+<p><b>SEPA :</b> banques et institutions</p>
+<p><b>Stablecoins :</b> transfert direct</p>
+</div>
+
+<div style="background:var(--card);padding:20px;border-radius:var(--radius);border:1px solid var(--border)">
+<h3 style="color:var(--orange);margin-bottom:10px">Régulation</h3>
+<p><b>SEPA :</b> cadre bancaire européen</p>
+<p><b>Stablecoins :</b> régulation récente (MiCA)</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<section class="section" id="banques">
+<div class="content">
+<h2 style="margin-bottom:20px">Enjeux des stablecoins pour les banques</h2>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+
+<div style="background:var(--card2);padding:22px;border-radius:var(--radius);border:1px solid var(--border)">
+<h3 style="color:var(--blue-light)">Concurrence sur les paiements</h3>
+<p style="margin-top:8px;color:var(--text-muted)">Les stablecoins permettent des transferts rapides et peu coûteux pouvant concurrencer certains services bancaires.</p>
+</div>
+
+<div style="background:var(--card2);padding:22px;border-radius:var(--radius);border:1px solid var(--border)">
+<h3 style="color:var(--teal)">Innovation financière</h3>
+<p style="margin-top:8px;color:var(--text-muted)">Les banques expérimentent la blockchain, la tokenisation et parfois leurs propres stablecoins.</p>
+</div>
+
+<div style="background:var(--card2);padding:22px;border-radius:var(--radius);border:1px solid var(--border)">
+<h3 style="color:var(--gold)">Adaptation réglementaire</h3>
+<p style="margin-top:8px;color:var(--text-muted)">Le règlement européen MiCA encadre l’émission et l'utilisation des stablecoins.</p>
+</div>
+
+<div style="background:var(--card2);padding:22px;border-radius:var(--radius);border:1px solid var(--border)">
+<h3 style="color:var(--purple)">Nouveaux modèles économiques</h3>
+<p style="margin-top:8px;color:var(--text-muted)">La digitalisation des paiements pousse les banques à repenser leurs services financiers.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+</main>
+
+<footer>
+  <span>Stablecoins — Présentation académique · M2 Finance · IAE · 2025/2026</span>
+  <span>Sources : BCE, Fed, BIS, MiCA, CoinGecko, MakerDAO</span>
+</footer>
+
+
+</body>
+</html>
